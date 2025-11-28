@@ -1,0 +1,151 @@
+### CarryMate Connect API Tests
+### Use REST Client extension in VS Code to run these tests
+
+### Variables
+@baseUrl = http://localhost:5000/api
+@token = 
+
+###############################################
+# HEALTH CHECK
+###############################################
+
+### Health Check
+GET {{baseUrl}}/health
+
+###############################################
+# AUTHENTICATION
+###############################################
+
+### Register New User
+POST {{baseUrl}}/auth/register
+Content-Type: application/json
+
+{
+  "email": "test@example.com",
+  "password": "test123",
+  "firstName": "John",
+  "lastName": "Doe",
+  "phoneNumber": "+1234567890"
+}
+
+### Login
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{
+  "email": "test@example.com",
+  "password": "test123"
+}
+
+### Get Current User (Protected)
+# Copy the token from login response and paste it in the @token variable above
+GET {{baseUrl}}/auth/me
+Authorization: Bearer {{token}}
+
+###############################################
+# TRAVELERS
+###############################################
+
+### Create Traveler Registration
+POST {{baseUrl}}/travelers
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "currentCountry": "United States",
+  "destinationCountry": "France",
+  "travelDateFrom": "2024-03-15",
+  "travelDateTo": "2024-03-20",
+  "maxSize": "medium",
+  "maxWeight": 5,
+  "compensation": 50
+}
+
+### Get All Travelers
+GET {{baseUrl}}/travelers
+
+### Get My Trips (Protected)
+GET {{baseUrl}}/travelers/my-trips
+Authorization: Bearer {{token}}
+
+###############################################
+# PACKAGE REQUESTS
+###############################################
+
+### Create Package Request
+POST {{baseUrl}}/requests
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "itemDescription": "Electronics - Laptop",
+  "originCountry": "United States",
+  "destinationCountry": "France",
+  "packageSize": "medium",
+  "packageWeight": 3,
+  "budget": 75
+}
+
+### Get All Package Requests
+GET {{baseUrl}}/requests
+
+### Get My Requests (Protected)
+GET {{baseUrl}}/requests/my-requests
+Authorization: Bearer {{token}}
+
+###############################################
+# MATCHES
+###############################################
+
+### Get Match Suggestions (Protected)
+GET {{baseUrl}}/matches/suggestions
+Authorization: Bearer {{token}}
+
+### Get My Matches (Protected)
+GET {{baseUrl}}/matches/my-matches
+Authorization: Bearer {{token}}
+
+### Accept Match (Protected)
+# Replace :id with actual match ID
+POST {{baseUrl}}/matches/:id/accept
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "negotiatedPrice": 60
+}
+
+### Reject Match (Protected)
+# Replace :id with actual match ID
+POST {{baseUrl}}/matches/:id/reject
+Authorization: Bearer {{token}}
+
+### Send Message in Match (Protected)
+# Replace :id with actual match ID
+POST {{baseUrl}}/matches/:id/message
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "message": "Hi, when can we arrange pickup?"
+}
+
+###############################################
+# PROFILE
+###############################################
+
+### Get Profile with Stats (Protected)
+GET {{baseUrl}}/profile
+Authorization: Bearer {{token}}
+
+### Update Profile (Protected)
+PUT {{baseUrl}}/profile
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "firstName": "John",
+  "lastName": "Smith",
+  "phoneNumber": "+1234567890"
+}
+
